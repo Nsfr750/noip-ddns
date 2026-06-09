@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="it">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -323,37 +323,40 @@
     <div class="container">
         <div class="header">
             <h1>🌐 No-IP DDNS Manager</h1>
+            <a href="/index.html" target="_self" style="color: #ddeff8;">English</a>
+            <span style="margin-left: 5px;">|</span>
+            <a href="/index_it.html" target="_self" style="color: #ddeff8;">Italiano</a>
         </div>
 
         <div class="content">
             <div class="status-card">
-                <h2>📊 Stato del Servizio</h2>
+                <h2>📊 Service Status</h2>
                 <div class="status-info">
                     <div class="status-item">
-                        <label>IP Pubblico</label>
-                        <div class="value" id="public-ip">Caricamento...</div>
+                        <label>Public IP</label>
+                        <div class="value" id="public-ip">Loading...</div>
                     </div>
                     <div class="host-card">
                         <div class="host-info">
-                            <h3>Ultimo Aggiornamento</h3>
-                            <p id="last-update">Mai</p>
+                            <h3>Last Update</h3>
+                            <p id="last-update">Never</p>
                         </div>
                     </div>
                     <div class="status-item">
-                        <label>Stato</label>
-                        <div class="value" id="service-status">🟢 Attivo</div>
+                        <label>Status</label>
+                        <div class="value" id="service-status">🟢 Active</div>
                     </div>
                 </div>
             </div>
 
             <div class="hosts-section">
-                <h2>🖥️ Host Configurati</h2>
+                <h2>🖥️ Configured Hosts</h2>
                 
                 <div class="add-host-form">
                     <div class="form-row">
                         <div class="form-group">
                             <label>Hostname</label>
-                            <input type="text" id="hostname" placeholder="esempio.ddns.net">
+                            <input type="text" id="hostname" placeholder="example.ddns.net">
                         </div>
                         <div class="form-group">
                             <label>Username No-IP</label>
@@ -364,7 +367,7 @@
                             <input type="password" id="password" placeholder="••••••••">
                         </div>
                     </div>
-                    <button class="btn btn-primary" onclick="addHost()">➕ Aggiungi Host</button>
+                    <button class="btn btn-primary" onclick="addHost()">➕ Add Host</button>
                 </div>
 
                 <div class="hosts-list" id="hosts-list">
@@ -375,7 +378,7 @@
             <div class="logs-section">
                 <h2>📋 Log</h2>
                 <div class="logs-container" id="logs-container">
-                    <div class="log-entry info">Sistema inizializzato...</div>
+                    <div class="log-entry info">System initialized...</div>
                 </div>
             </div>
         </div>
@@ -388,7 +391,7 @@
     <div class="modal" id="edit-modal">
         <div class="modal-content">
             <div class="modal-header">
-                <h2>Modifica Host</h2>
+                <h2>Edit Host</h2>
             </div>
             <div class="form-group">
                 <label>Hostname</label>
@@ -403,8 +406,8 @@
                 <input type="password" id="edit-password">
             </div>
             <div class="modal-actions">
-                <button class="btn btn-danger" onclick="closeModal()">Annulla</button>
-                <button class="btn btn-primary" onclick="saveHost()">Salva</button>
+                <button class="btn btn-danger" onclick="closeModal()">Cancel</button>
+                <button class="btn btn-primary" onclick="saveHost()">Save</button>
             </div>
         </div>
     </div>
@@ -441,9 +444,9 @@
                         <p>Username: ${host.username}</p>
                     </div>
                     <div class="host-actions">
-                        <button class="btn btn-primary" onclick="updateNow(${index})">🔄 Aggiorna</button>
-                        <button class="btn btn-success" onclick="editHost(${index})">✏️ Modifica</button>
-                        <button class="btn btn-danger" onclick="deleteHost(${index})">🗑️ Elimina</button>
+                        <button class="btn btn-primary" onclick="updateNow(${index})">🔄 Update</button>
+                        <button class="btn btn-success" onclick="editHost(${index})">✏️ Edit</button>
+                        <button class="btn btn-danger" onclick="deleteHost(${index})">🗑️ Delete</button>
                     </div>
                 `;
                 container.appendChild(card);
@@ -457,14 +460,14 @@
             const password = document.getElementById('password').value;
 
             if (!hostname || !username || !password) {
-                alert('Compila tutti i campi');
+                alert('Compile all fields');
                 return;
             }
 
             hosts.push({ hostname, username, password });
             saveHosts();
             renderHosts();
-            addLog('success', `Host ${hostname} aggiunto con successo`);
+            addLog('success', `Host ${hostname} added successfully`);
 
             // Clear form
             document.getElementById('hostname').value = '';
@@ -497,7 +500,7 @@
             saveHosts();
             renderHosts();
             closeModal();
-            addLog('success', `Host ${hostname} modificato con successo`);
+            addLog('success', `Host ${hostname} edited successfully`);
         }
 
         // Close modal
@@ -508,23 +511,23 @@
 
         // Delete host
         function deleteHost(index) {
-            if (confirm('Sei sicuro di voler eliminare questo host?')) {
+            if (confirm('Are you sure you want to delete this host?')) {
                 const hostname = hosts[index].hostname;
                 hosts.splice(index, 1);
                 saveHosts();
                 renderHosts();
-                addLog('info', `Host ${hostname} eliminato`);
+                addLog('info', `Host ${hostname} deleted`);
             }
         }
 
         // Update DDNS now (simulated)
         function updateNow(index) {
             const host = hosts[index];
-            addLog('info', `Aggiornamento DDNS per ${host.hostname}...`);
+            addLog('info', `Update DDNS for ${host.hostname}...`);
             
             // Simulate API call
             setTimeout(() => {
-                addLog('success', `Aggiornamento completato per ${host.hostname}`);
+                addLog('success', `Update completed for ${host.hostname}`);
                 document.getElementById('last-update').textContent = new Date().toLocaleString();
             }, 1000);
         }

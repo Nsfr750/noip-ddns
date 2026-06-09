@@ -1,6 +1,19 @@
 No-IP DDNS Manager Changelog
 =============================
 
+Version 1.1.0 (2025-10-12)
+--------------------------
+- Added support for multiple hosts
+- Added RESTful API for host management
+- Added JSON configuration format
+- Added shell scripts for service management
+- Added APK package format 2.0
+- Added HTTP server for web interface
+- Added log file at /var/log/noip-ddns.log
+- Added configuration backup on upgrade
+- Added daemon mode for background operation
+- Fixed English/Italian WebUI
+
 Version 1.0.1 (2026-05-17)
 --------------------------
 - Added integrated web server for web interface
