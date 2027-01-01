@@ -290,7 +290,7 @@ Per problemi o domande:
 
 - **Organization / Organizzazione**: Tuxxle
 - **Developer / Sviluppatore**: Nsfr750
-- **Year / Anno**: 2024-2026
+- **Year / Anno**: 2024-2027
 
 ---
 
