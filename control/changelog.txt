@@ -1,6 +1,12 @@
 No-IP DDNS Manager Changelog
 =============================
 
+Version 1.2.0 (2027-01-01)
+--------------------------
+- Added dynamic copyright year in web interface footer
+- Changed footer link color to light blue
+- Updated footer link to tuxxle.org with version number
+
 Version 1.1.0 (2025-10-12)
 --------------------------
 - Added support for multiple hosts

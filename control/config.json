@@ -2,7 +2,7 @@
    "general":{
       "package":"noip-ddns",
       "name":"No-IP DDNS Manager",
-      "version":"1.1.0",
+      "version":"1.2.0",
       "depends":[],
       "conflicts":[],
       "developer":"Tuxxle",
