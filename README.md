@@ -286,14 +286,6 @@ Per problemi o domande:
 
 ---
 
-## Developer / Sviluppatore
-
-- **Organization / Organizzazione**: Tuxxle
-- **Developer / Sviluppatore**: Nsfr750
-- **Year / Anno**: 2024-2027
-
----
-
 ## Acknowledgments / Ringraziamenti
 
 **English:**
